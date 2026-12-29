@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>주은의 2027 다이어리 ✿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --bg-dots: #f2e6db;
+      --surface: #ffffff;
+      --surface-soft: #fff4ec;
+      --line: #efe3d8;
+      --line-strong: #e3d0c0;
+      --text: #3d312a;
+      --text-sub: #827167;
+      --text-muted: #ae9d92;
+      --accent: #e87a8c;
+      --accent-soft: #ffe8ec;
+      --accent-dark: #c95d70;
+      --peach: #f7b08e;
+      --peach-soft: #ffefe5;
+      --butter: #f6d57a;
+      --butter-soft: #fff8de;
+      --sage: #8dbfa1;
+      --sage-soft: #e8f5ed;
+      --lavender: #b4a3e0;
+      --lavender-soft: #f2eeff;
+      --sky: #8bc2e5;
+      --sky-soft: #eaf5fc;
+      --shadow: 0 8px 24px rgba(102, 71, 52, 0.06);
+      --radius: 20px;
+      --radius-sm: 13px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dots) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      color: var(--text);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+    }
+
+    .hand {
+      font-family: 'Gaegu', 'Noto Sans KR', cursive;
+      letter-spacing: 0.01em;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 88px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffd7df 0%, #ffe8d2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      box-shadow: var(--shadow);
+      border: 2px solid #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-stat {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(102, 71, 52, 0.04);
+    }
+
+    .pill-stat strong {
+      color: var(--accent-dark);
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Welcome / Daily banner */
+    .welcome-card {
+      background: linear-gradient(125deg, #fff1f3 0%, #fff6ea 55%, #f4fbf6 100%);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+
+    .welcome-text {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .welcome-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .welcome-q {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .cta-btn {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 6px 14px rgba(232, 122, 140, 0.28);
+      transition: transform 0.12s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 5px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(102, 71, 52, 0.04);
+    }
+
+    .tab-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      box-shadow: inset 0 0 0 1.5px rgba(232, 122, 140, 0.35);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Month switcher */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .nav-title {
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .nav-title span.small {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .circle-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* Calendar Grid */
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .weekdays div:first-child { color: #df7784; }
+    .weekdays div:last-child { color: #7caed4; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-cell {
+      min-height: 72px;
+      background: #fffdf9;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      text-align: left;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      position: relative;
+    }
+
+    .cal-cell:hover {
+      border-color: var(--accent);
+      background: #fff7f8;
+      transform: translateY(-1px);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+
+    .cal-cell.today {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px rgba(232, 122, 140, 0.25);
+    }
+
+    .cal-cell.selected {
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 2px rgba(232, 122, 140, 0.22);
+    }
+
+    .cal-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+    }
+
+    .cal-day {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cal-cell.sun .cal-day { color: #d96b78; }
+    .cal-cell.sat .cal-day { color: #679ec9; }
+
+    .cal-mood {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .cal-snippet {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      line-height: 1.25;
+      width: 100%;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-all;
+    }
+
+    .cal-dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .dot.todo { background: var(--sage); }
+    .dot.memo { background: var(--butter); }
+
+    /* Two-col layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Inputs */
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 14px;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input[type="text"]:focus,
+    input[type="search"]:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    textarea.short {
+      min-height: 74px;
+    }
+
+    /* Choice chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+    }
+
+    .chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .chip.tag.selected {
+      background: var(--lavender-soft);
+      border-color: var(--lavender);
+      color: #6954a6;
+    }
+
+    /* Mood picker big */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .mood-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: all 0.14s;
+    }
+
+    .mood-btn .emoji {
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    .mood-btn.selected {
+      background: var(--butter-soft);
+      border-color: #eab949;
+      color: #7b5d12;
+      transform: translateY(-1px);
+    }
+
+    /* Checklist */
+    .add-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .add-btn {
+      background: var(--sage);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .add-btn:hover { background: #73a888; }
+
+    .todo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+    }
+
+    .todo-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      border: 2px solid var(--line-strong);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: #fff;
+      transition: all 0.14s;
+    }
+
+    .todo-item.done .todo-check {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .todo-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .todo-item.done .todo-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 2px 5px;
+      border-radius: 8px;
+    }
+
+    .del-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Monthly Mood Bars */
+    .mood-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mood-bar-row {
+      display: grid;
+      grid-template-columns: 62px 1fr 32px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .bar-track {
+      height: 11px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f9b5c0, #e87a8c);
+      transition: width 0.25s ease;
+    }
+
+    /* Habit tracker */
+    .habit-wrap {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .habit-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .habit-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 2px;
+      min-width: 24px;
+    }
+
+    .habit-name-cell {
+      text-align: left;
+      white-space: nowrap;
+      padding-right: 8px;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 110px;
+    }
+
+    .habit-cell-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #fff;
+      transition: all 0.12s;
+    }
+
+    .habit-cell-btn.checked {
+      background: var(--peach);
+      border-color: #e99a74;
+    }
+
+    /* Timeline / Search */
+    .entry-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .entry-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .entry-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .entry-body {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.5;
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .mini-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: #6954a6;
+      font-weight: 600;
+    }
+
+    .save-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .empty-state .big {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: #3d312a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 99;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .mood-grid { grid-template-columns: repeat(3, 1fr); }
+      .cal-cell { min-height: 58px; padding: 4px; }
+      .cal-snippet { display: none; }
+      .tabs { gap: 4px; }
+      .tab-btn { font-size: 12px; padding: 9px 4px; }
+      .nav-title { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🌷</div>
+        <div>
+          <h1 class="brand-title hand">주은의 2027 다이어리</h1>
+          <div class="brand-sub">소소한 하루를 귀엽고 깔끔하게 모으는 공간</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill-stat">🔥 연속 <strong id="streakCount">0</strong>일</span>
+        <span class="pill-stat">📝 기록 <strong id="totalEntries">0</strong>개</span>
+        <button class="icon-btn" id="backupBtn" title="JSON 파일로 백업">백업</button>
+        <button class="icon-btn" id="restoreBtn" title="백업 파일 불러오기">복원</button>
+        <input type="file" id="restoreInput" accept="application/json" class="hidden" />
+      </div>
+    </header>
+
+    <!-- Daily Welcome Banner -->
+    <section class="welcome-card">
+      <div class="welcome-text">
+        <div class="welcome-kicker">✨ <span id="welcomeDate">오늘</span> · 오늘의 한마디 질문</div>
+        <p class="welcome-q" id="dailyPrompt">오늘 나를 살짝 웃게 만든 일은 뭐였나요?</p>
+      </div>
+      <button class="cta-btn" id="goTodayBtn">오늘 일기 쓰기 ✎</button>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="calendar">📅 달력</button>
+      <button class="tab-btn" data-tab="monthly">🎀 월별</button>
+      <button class="tab-btn" data-tab="daily">✏️ 일별</button>
+      <button class="tab-btn" data-tab="archive">🔍 모아보기</button>
+    </nav>
+
+    <!-- 1. Calendar View -->
+    <main id="view-calendar">
+      <div class="card">
+        <div class="nav-bar">
+          <div class="nav-title hand" id="calTitle">2027년 1월</div>
+          <div class="nav-btn-group">
+            <button class="circle-btn" id="calPrev" aria-label="이전 달">‹</button>
+            <button class="icon-btn" id="calToday">오늘</button>
+            <button class="circle-btn" id="calNext" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <div class="weekdays">
+          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">💌 이달의 요약</h2>
+            <span class="card-sub" id="calSummaryMonth"></span>
+          </div>
+          <div id="calSummaryText" style="font-size:13.5px; color:var(--text-sub); line-height:1.6;"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🎯 이달의 목표</h2>
+            <button class="icon-btn" id="jumpMonthlyBtn">월별 페이지 →</button>
+          </div>
+          <ul class="todo-list" id="calMiniGoals"></ul>
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. Monthly View -->
+    <main id="view-monthly" class="hidden">
+      <div class="card">
+        <div class="nav-bar">
+          <div class="nav-title hand" id="monTitle">2027년 1월 <span class="small">월별 기록</span></div>
+          <div class="nav-btn-group">
+            <span class="save-status" id="monSaveStatus">✓ 자동 저장</span>
+            <button class="circle-btn" id="monPrev" aria-label="이전 달">‹</button>
+            <button class="circle-btn" id="monNext" aria-label="다음 달">›</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">🌟 이달의 한 줄 테마</label>
+          <input type="text" id="monTheme" placeholder="예: 천천히, 하지만 꾸준히 나답게 보내기" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">✅ 이달의 목표</h2>
+            <span class="card-sub" id="monGoalStat">0/0</span>
+          </div>
+          <div class="add-row">
+            <input type="text" id="monGoalInput" placeholder="이번 달에 이루고 싶은 일 추가" />
+            <button class="add-btn" id="monGoalAdd">추가</button>
+          </div>
+          <ul class="todo-list" id="monGoalList"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">📊 이달의 기분 분포</h2>
+            <span class="card-sub" id="monMoodTotal">0일 기록</span>
+          </div>
+          <div class="mood-bar-list" id="monMoodBars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🧸 이달의 회고 노트</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="label">가장 기억에 남는 순간</label>
+            <textarea class="short" id="monBest" placeholder="좋았던 일, 웃겼던 순간을 적어 둬요"></textarea>
+          </div>
+          <div class="field">
+            <label class="label">고마웠던 사람 & 다음 달 다짐</label>
+            <textarea class="short" id="monNextNote" placeholder="다음 달의 나에게 남기는 한마디"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🫧 이달의 습관 도장판</h2>
+          <span class="card-sub">매일 콕 눌러서 채워요</span>
+        </div>
+        <div class="add-row" style="max-width:340px;">
+          <input type="text" id="habitInput" placeholder="예: 물 마시기, 스트레칭, 일기 쓰기" />
+          <button class="add-btn" id="habitAddBtn">추가</button>
+        </div>
+        <div class="habit-wrap" id="habitWrap"></div>
+      </div>
+    </main>
+
+    <!-- 3. Daily View -->
+    <main id="view-daily" class="hidden">
+      <div class="card">
+        <div class="nav-bar">
+          <div class="nav-title hand" id="dayTitle">2027년 1월 1일 <span class="small" id="dayWeekday">금요일</span></div>
+          <div class="nav-btn-group">
+            <span class="save-status" id="daySaveStatus">✓ 자동 저장</span>
+            <button class="circle-btn" id="dayPrev" aria-label="전날">‹</button>
+            <button class="icon-btn" id="dayToday">오늘</button>
+            <button class="circle-btn" id="dayNext" aria-label="다음 날">›</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">오늘의 기분</label>
+          <div class="mood-grid" id="moodPicker"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="field">
+            <label class="label">날씨</label>
+            <div class="chip-row" id="weatherPicker"></div>
+          </div>
+          <div class="field">
+            <label class="label">스티커 태그</label>
+            <div class="chip-row" id="tagPicker"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <label class="label">
+              <span>🌸 오늘의 한 줄 요약</span>
+            </label>
+            <input type="text" id="dayTitleInput" placeholder="오늘을 한 줄로 표현한다면?" />
+          </div>
+          <div class="field">
+            <label class="label">
+              <span id="dayPromptLabel">💬 오늘의 질문</span>
+            </label>
+            <input type="text" id="dayPromptAnswer" placeholder="짧게 답해도 좋아요" />
+          </div>
+          <div class="field">
+            <label class="label">감사한 일 한 가지</label>
+            <input type="text" id="dayGratitude" placeholder="작고 소소한 고마움" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">📋 오늘의 할 일</h2>
+            <span class="card-sub" id="dayTodoStat">0/0</span>
+          </div>
+          <div class="add-row">
+            <input type="text" id="dayTodoInput" placeholder="할 일을 적어 보세요" />
+            <button class="add-btn" id="dayTodoAdd">추가</button>
+          </div>
+          <ul class="todo-list" id="dayTodoList"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label class="label">
+            <span>📖 오늘의 일기</span>
+            <span class="card-sub" id="charCount">0자</span>
+          </label>
+          <textarea id="dayBody" style="min-height:190px;" placeholder="오늘 있었던 일, 들었던 생각, 기분을 편하게 써 내려가요..."></textarea>
+        </div>
+      </div>
+    </main>
+
+    <!-- 4. Archive / Search View -->
+    <main id="view-archive" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🔍 지난 기록 모아보기</h2>
+          <span class="card-sub" id="archiveCount">0개</span>
+        </div>
+        <div class="field">
+          <input type="search" id="searchInput" placeholder="기억나는 단어, 기분, 태그로 검색해 보세요" />
+        </div>
+        <div class="chip-row" id="archiveFilterRow" style="margin-bottom:14px;"></div>
+        <div id="archiveList"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'jueun_diary_2027_v1';
+
+    const MOODS = [
+      { id: 'happy', emoji: '🥰', label: '행복' },
+      { id: 'good', emoji: '😊', label: '좋음' },
+      { id: 'calm', emoji: '😌', label: '평온' },
+      { id: 'tired', emoji: '🫠', label: '피곤' },
+      { id: 'sad', emoji: '🥺', label: '우울' },
+      { id: 'angry', emoji: '😤', label: '짜증' },
+    ];
+
+    const WEATHERS = [
+      { id: 'sun', emoji: '☀️', label: '맑음' },
+      { id: 'cloud', emoji: '☁️', label: '흐림' },
+      { id: 'rain', emoji: '🌧️', label: '비' },
+      { id: 'snow', emoji: '❄️', label: '눈' },
+      { id: 'wind', emoji: '🌬️', label: '바람' },
+    ];
+
+    const TAGS = ['일상', '친구', '데이트', '회사', '운동', '휴식', '맛있는것', '쇼핑', '기록'];
+
+    const DAILY_PROMPTS = [
+      '오늘 나를 살짝 웃게 만든 일은 뭐였나요?',
+      '오늘 먹은 것 중 제일 맛있었던 건?',
+      '지금 머릿속을 가장 많이 차지하는 생각은?',
+      '오늘의 나에게 칭찬 한마디 해 준다면?',
+      '내일 아침 눈 떴을 때 기대되는 일은?',
+      '오늘 고마웠던 사람이나 순간이 있었나요?',
+      '요즘 자꾸 생각나는 노래나 장면은?',
+      '오늘 하루를 색깔로 고른다면 무슨 색?',
+      '이번 주에 꼭 해 보고 싶은 소소한 일은?',
+      '오늘 잠들기 전 내려놓고 싶은 걱정은?',
+      '방금 떠올린 작은 행복 하나만 적어 볼까요?',
+      '오늘 나에게 가장 잘 어울렸던 기분은?',
+    ];
+
+    const WEEKDAYS_KO = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function toDateKey(y, m, d) { return `${y}-${pad(m)}-${pad(d)}`; }
+    function toMonthKey(y, m) { return `${y}-${pad(m)}`; }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return { y, m, d };
+    }
+
+    function getTodayInfo() {
+      const now = new Date();
+      return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+    }
+
+    function getTodayKey() {
+      const t = getTodayInfo();
+      return toDateKey(t.y, t.m, t.d);
+    }
+
+    function getPromptForDate(dateKey) {
+      let hash = 0;
+      for (let i = 0; i < dateKey.length; i++) hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
+      return DAILY_PROMPTS[hash % DAILY_PROMPTS.length];
+    }
+
+    function defaultData() {
+      return {
+        daily: {},
+        monthly: {},
+        habits: ['물 5잔 마시기', '일기 한 줄 쓰기'],
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultData();
+        const parsed = JSON.parse(raw);
+        return {
+          daily: parsed.daily || {},
+          monthly: parsed.monthly || {},
+          habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : ['물 5잔 마시기', '일기 한 줄 쓰기'],
+        };
+      } catch {
+        return defaultData();
+      }
+    }
+
+    let state = {
+      data: loadData(),
+      tab: 'calendar',
+      calYear: 2027,
+      calMonth: 1,
+      selectedDate: getTodayKey(),
+      archiveTag: 'ALL',
+    };
+
+    // Start calendar on current month if we are in 2026-12 or 2027
+    (function initDate() {
+      const t = getTodayInfo();
+      if (t.y === 2027 || (t.y === 2026 && t.m === 12)) {
+        state.calYear = t.y;
+        state.calMonth = t.m;
+      } else {
+        state.calYear = 2027;
+        state.calMonth = 1;
+      }
+    })();
+
+    let saveTimer = null;
+    function saveData(statusElId) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        updateStats();
+        if (statusElId) {
+          const el = document.getElementById(statusElId);
+          if (el) el.textContent = '✓ 저장됨';
+        }
+      } catch {
+        showToast('저장에 실패했어요. 용량을 확인해 주세요.');
+      }
+    }
+
+    function scheduleSave(statusElId) {
+      if (statusElId) {
+        const el = document.getElementById(statusElId);
+        if (el) el.textContent = '저장 중…';
+      }
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => saveData(statusElId), 200);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function ensureDaily(key) {
+      if (!state.data.daily[key]) {
+        state.data.daily[key] = {
+          mood: '',
+          weather: '',
+          tags: [],
+          title: '',
+          promptAnswer: '',
+          gratitude: '',
+          body: '',
+          todos: [],
+        };
+      }
+      return state.data.daily[key];
+    }
+
+    function ensureMonthly(mKey) {
+      if (!state.data.monthly[mKey]) {
+        state.data.monthly[mKey] = {
+          theme: '',
+          goals: [],
+          best: '',
+          nextNote: '',
+          habitChecks: {},
+        };
+      }
+      if (!state.data.monthly[mKey].habitChecks) state.data.monthly[mKey].habitChecks = {};
+      return state.data.monthly[mKey];
+    }
+
+    function hasDailyContent(entry) {
+      if (!entry) return false;
+      return Boolean(
+        entry.mood ||
+        entry.title?.trim() ||
+        entry.promptAnswer?.trim() ||
+        entry.gratitude?.trim() ||
+        entry.body?.trim() ||
+        (entry.tags && entry.tags.length) ||
+        (entry.todos && entry.todos.length)
+      );
+    }
+
+    function updateStats() {
+      const keys = Object.keys(state.data.daily).filter(k => hasDailyContent(state.data.daily[k]));
+      document.getElementById('totalEntries').textContent = keys.length;
+
+      // Streak from today backwards (or yesterday if today empty)
+      let streak = 0;
+      const cur = new Date();
+      const todayKey = toDateKey(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+      if (!hasDailyContent(state.data.daily[todayKey])) {
+        cur.setDate(cur.getDate() - 1);
+      }
+      while (true) {
+        const k = toDateKey(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+        if (hasDailyContent(state.data.daily[k])) {
+          streak++;
+          cur.setDate(cur.getDate() - 1);
+        } else break;
+      }
+      document.getElementById('streakCount').textContent = streak;
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      ['calendar', 'monthly', 'daily', 'archive'].forEach(name => {
+        document.getElementById(`view-${name}`).classList.toggle('hidden', name !== tab);
+      });
+      if (tab === 'calendar') renderCalendar();
+      if (tab === 'monthly') renderMonthly();
+      if (tab === 'daily') renderDaily();
+      if (tab === 'archive') renderArchive();
+    }
+
+    function shiftMonth(delta) {
+      let y = state.calYear;
+      let m = state.calMonth + delta;
+      if (m < 1) { m = 12; y--; }
+      if (m > 12) { m = 1; y++; }
+      state.calYear = y;
+      state.calMonth = m;
+      if (state.tab === 'calendar') renderCalendar();
+      if (state.tab === 'monthly') renderMonthly();
+    }
+
+    function shiftDay(delta) {
+      const { y, m, d } = parseDateKey(state.selectedDate);
+      const dt = new Date(y, m - 1, d + delta);
+      state.selectedDate = toDateKey(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+      state.calYear = dt.getFullYear();
+      state.calMonth = dt.getMonth() + 1;
+      renderDaily();
+    }
+
+    function getMoodObj(id) { return MOODS.find(x => x.id === id); }
+
+    /* ---- Render Calendar ---- */
+    function renderCalendar() {
+      const y = state.calYear;
+      const m = state.calMonth;
+      document.getElementById('calTitle').textContent = `${y}년 ${m}월`;
+      document.getElementById('calSummaryMonth').textContent = `${y}.${pad(m)}`;
+
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(y, m - 1, 1).getDay();
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const todayKey = getTodayKey();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-cell empty';
+        grid.appendChild(empty);
+      }
+
+      let recordedDays = 0;
+      const moodCounts = {};
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = toDateKey(y, m, d);
+        const dow = new Date(y, m - 1, d).getDay();
+        const entry = state.data.daily[key];
+        const cell = document.createElement('button');
+        cell.className = 'cal-cell';
+        if (dow === 0) cell.classList.add('sun');
+        if (dow === 6) cell.classList.add('sat');
+        if (key === todayKey) cell.classList.add('today');
+        if (key === state.selectedDate) cell.classList.add('selected');
+
+        const moodObj = entry?.mood ? getMoodObj(entry.mood) : null;
+        if (hasDailyContent(entry)) recordedDays++;
+        if (moodObj) moodCounts[moodObj.label] = (moodCounts[moodObj.label] || 0) + 1;
+
+        const top = document.createElement('div');
+        top.className = 'cal-top';
+        const num = document.createElement('span');
+        num.className = 'cal-day';
+        num.textContent = d;
+        top.appendChild(num);
+
+        if (moodObj) {
+          const me = document.createElement('span');
+          me.className = 'cal-mood';
+          me.textContent = moodObj.emoji;
+          top.appendChild(me);
+        }
+        cell.appendChild(top);
+
+        const snippetText = (entry?.title || entry?.body || entry?.promptAnswer || '').trim();
+        if (snippetText) {
+          const sn = document.createElement('div');
+          sn.className = 'cal-snippet';
+          sn.textContent = snippetText;
+          cell.appendChild(sn);
+        }
+
+        const dots = document.createElement('div');
+        dots.className = 'cal-dots';
+        if (entry?.body?.trim() || entry?.title?.trim() || entry?.gratitude?.trim()) {
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          dots.appendChild(dot);
+        }
+        if (entry?.todos?.length) {
+          const dot = document.createElement('span');
+          dot.className = 'dot todo';
+          dots.appendChild(dot);
+        }
+        if (entry?.promptAnswer?.trim()) {
+          const dot = document.createElement('span');
+          dot.className = 'dot memo';
+          dots.appendChild(dot);
+        }
+        cell.appendChild(dots);
+
+        cell.addEventListener('click', () => {
+          state.selectedDate = key;
+          switchTab('daily');
+        });
+        grid.appendChild(cell);
+      }
+
+      const topMood = Object.entries(moodCounts).sort((a, b) => b[1] - a[1])[0];
+      const summary = document.getElementById('calSummaryText');
+      if (recordedDays === 0) {
+        summary.innerHTML = '아직 기록된 날이 없어요.<br/>달력에서 날짜를 콕 눌러 첫 줄을 남겨 볼까요? 🌱';
+      } else {
+        summary.innerHTML = `이번 달 <strong>${recordedDays}일</strong>을 기록했어요!${topMood ? `<br/>가장 많았던 기분은 <strong>${topMood[0]}</strong> (${topMood[1]}일)이에요.` : ''}`;
+      }
+
+      const mData = ensureMonthly(toMonthKey(y, m));
+      const miniGoals = document.getElementById('calMiniGoals');
+      miniGoals.innerHTML = '';
+      if (!mData.goals.length) {
+        miniGoals.innerHTML = '<li style="font-size:12.5px; color:var(--text-muted); padding:6px 2px;">월별 페이지에서 이달의 목표를 추가해 보세요.</li>';
+      } else {
+        mData.goals.slice(0, 4).forEach((g, idx) => {
+          const li = document.createElement('li');
+          li.className = 'todo-item' + (g.done ? ' done' : '');
+          const chk = document.createElement('button');
+          chk.className = 'todo-check';
+          chk.textContent = g.done ? '✓' : '';
+          chk.onclick = () => {
+            g.done = !g.done;
+            saveData();
+            renderCalendar();
+          };
+          const txt = document.createElement('span');
+          txt.className = 'todo-text';
+          txt.textContent = g.text;
+          li.append(chk, txt);
+          miniGoals.appendChild(li);
+        });
+      }
+    }
+
+    /* ---- Render Monthly ---- */
+    function renderMonthly() {
+      const y = state.calYear;
+      const m = state.calMonth;
+      const mKey = toMonthKey(y, m);
+      const mData = ensureMonthly(mKey);
+
+      document.getElementById('monTitle').innerHTML = `${y}년 ${m}월 <span class="small">월별 기록</span>`;
+      document.getElementById('monTheme').value = mData.theme || '';
+      document.getElementById('monBest').value = mData.best || '';
+      document.getElementById('monNextNote').value = mData.nextNote || '';
+
+      // Goals
+      const goalList = document.getElementById('monGoalList');
+      goalList.innerHTML = '';
+      const doneCount = mData.goals.filter(g => g.done).length;
+      document.getElementById('monGoalStat').textContent = `${doneCount}/${mData.goals.length}`;
+      if (!mData.goals.length) {
+        goalList.innerHTML = '<div class="empty-state" style="padding:14px;">아직 이달의 목표가 없어요.</div>';
+      } else {
+        mData.goals.forEach((g, idx) => {
+          const li = document.createElement('li');
+          li.className = 'todo-item' + (g.done ? ' done' : '');
+          const chk = document.createElement('button');
+          chk.className = 'todo-check';
+          chk.textContent = g.done ? '✓' : '';
+          chk.onclick = () => {
+            g.done = !g.done;
+            saveData('monSaveStatus');
+            renderMonthly();
+          };
+          const txt = document.createElement('span');
+          txt.className = 'todo-text';
+          txt.textContent = g.text;
+          const del = document.createElement('button');
+          del.className = 'del-btn';
+          del.textContent = '×';
+          del.onclick = () => {
+            mData.goals.splice(idx, 1);
+            saveData('monSaveStatus');
+            renderMonthly();
+          };
+          li.append(chk, txt, del);
+          goalList.appendChild(li);
+        });
+      }
+
+      // Mood distribution
+      const counts = {};
+      MOODS.forEach(x => { counts[x.id] = 0; });
+      let totalMoods = 0;
+      const daysInMonth = new Date(y, m, 0).getDate();
+      for (let d = 1; d <= daysInMonth; d++) {
+        const entry = state.data.daily[toDateKey(y, m, d)];
+        if (entry?.mood && counts[entry.mood] !== undefined) {
+          counts[entry.mood]++;
+          totalMoods++;
+        }
+      }
+      document.getElementById('monMoodTotal').textContent = `${totalMoods}일 기록`;
+      const bars = document.getElementById('monMoodBars');
+      bars.innerHTML = '';
+      MOODS.forEach(mo => {
+        const c = counts[mo.id];
+        const pct = totalMoods ? Math.round((c / totalMoods) * 100) : 0;
+        const row = document.createElement('div');
+        row.className = 'mood-bar-row';
+        row.innerHTML = `
+          <span>${mo.emoji} ${mo.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <span style="text-align:right; color:var(--text-muted); font-weight:600;">${c}</span>
+        `;
+        bars.appendChild(row);
+      });
+
+      // Habits
+      const wrap = document.getElementById('habitWrap');
+      const tbl = document.createElement('table');
+      tbl.className = 'habit-table';
+      const thead = document.createElement('thead');
+      const hrow = document.createElement('tr');
+      hrow.innerHTML = '<th class="habit-name-cell">습관</th>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const th = document.createElement('th');
+        th.textContent = d;
+        hrow.appendChild(th);
+      }
+      thead.appendChild(hrow);
+      tbl.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      state.data.habits.forEach((hName, hIdx) => {
+        const tr = document.createElement('tr');
+        const tdName = document.createElement('td');
+        tdName.className = 'habit-name-cell';
+        const span = document.createElement('span');
+        span.textContent = hName + ' ';
+        const del = document.createElement('button');
+        del.className = 'del-btn';
+        del.textContent = '×';
+        del.title = '습관 삭제';
+        del.onclick = () => {
+          state.data.habits.splice(hIdx, 1);
+          saveData('monSaveStatus');
+          renderMonthly();
+        };
+        tdName.append(span, del);
+        tr.appendChild(tdName);
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const td = document.createElement('td');
+          const cKey = `${hName}|${d}`;
+          const btn = document.createElement('button');
+          const checked = Boolean(mData.habitChecks[cKey]);
+          btn.className = 'habit-cell-btn' + (checked ? ' checked' : '');
+          btn.textContent = checked ? '♥' : '';
+          btn.onclick = () => {
+            mData.habitChecks[cKey] = !mData.habitChecks[cKey];
+            saveData('monSaveStatus');
+            renderMonthly();
+          };
+          td.appendChild(btn);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      wrap.innerHTML = '';
+      wrap.appendChild(tbl);
+    }
+
+    /* ---- Render Daily ---- */
+    function renderDaily() {
+      const key = state.selectedDate;
+      const { y, m, d } = parseDateKey(key);
+      const dow = new Date(y, m - 1, d).getDay();
+      const entry = ensureDaily(key);
+
+      document.getElementById('dayTitle').innerHTML = `${y}년 ${m}월 ${d}일 <span class="small">${WEEKDAYS_KO[dow]}</span>`;
+      document.getElementById('dayPromptLabel').textContent = `💬 ${getPromptForDate(key)}`;
+
+      document.getElementById('dayTitleInput').value = entry.title || '';
+      document.getElementById('dayPromptAnswer').value = entry.promptAnswer || '';
+      document.getElementById('dayGratitude').value = entry.gratitude || '';
+      document.getElementById('dayBody').value = entry.body || '';
+      document.getElementById('charCount').textContent = `${(entry.body || '').length}자`;
+
+      // Mood picker
+      const mp = document.getElementById('moodPicker');
+      mp.innerHTML = '';
+      MOODS.forEach(mo => {
+        const b = document.createElement('button');
+        b.className = 'mood-btn' + (entry.mood === mo.id ? ' selected' : '');
+        b.innerHTML = `<span class="emoji">${mo.emoji}</span><span>${mo.label}</span>`;
+        b.onclick = () => {
+          entry.mood = entry.mood === mo.id ? '' : mo.id;
+          saveData('daySaveStatus');
+          renderDaily();
+        };
+        mp.appendChild(b);
+      });
+
+      // Weather picker
+      const wp = document.getElementById('weatherPicker');
+      wp.innerHTML = '';
+      WEATHERS.forEach(w => {
+        const b = document.createElement('button');
+        b.className = 'chip' + (entry.weather === w.id ? ' selected' : '');
+        b.textContent = `${w.emoji} ${w.label}`;
+        b.onclick = () => {
+          entry.weather = entry.weather === w.id ? '' : w.id;
+          saveData('daySaveStatus');
+          renderDaily();
+        };
+        wp.appendChild(b);
+      });
+
+      // Tag picker
+      const tp = document.getElementById('tagPicker');
+      tp.innerHTML = '';
+      TAGS.forEach(tg => {
+        const b = document.createElement('button');
+        const active = (entry.tags || []).includes(tg);
+        b.className = 'chip tag' + (active ? ' selected' : '');
+        b.textContent = `#${tg}`;
+        b.onclick = () => {
+          if (!Array.isArray(entry.tags)) entry.tags = [];
+          if (active) entry.tags = entry.tags.filter(x => x !== tg);
+          else entry.tags.push(tg);
+          saveData('daySaveStatus');
+          renderDaily();
+        };
+        tp.appendChild(b);
+      });
+
+      // Todos
+      const tl = document.getElementById('dayTodoList');
+      tl.innerHTML = '';
+      const todos = entry.todos || [];
+      document.getElementById('dayTodoStat').textContent = `${todos.filter(x => x.done).length}/${todos.length}`;
+      if (!todos.length) {
+        tl.innerHTML = '<div class="empty-state" style="padding:14px;">오늘 할 일을 가볍게 적어 보세요.</div>';
+      } else {
+        todos.forEach((td, idx) => {
+          const li = document.createElement('li');
+          li.className = 'todo-item' + (td.done ? ' done' : '');
+          const chk = document.createElement('button');
+          chk.className = 'todo-check';
+          chk.textContent = td.done ? '✓' : '';
+          chk.onclick = () => {
+            td.done = !td.done;
+            saveData('daySaveStatus');
+            renderDaily();
+          };
+          const txt = document.createElement('span');
+          txt.className = 'todo-text';
+          txt.textContent = td.text;
+          const del = document.createElement('button');
+          del.className = 'del-btn';
+          del.textContent = '×';
+          del.onclick = () => {
+            todos.splice(idx, 1);
+            saveData('daySaveStatus');
+            renderDaily();
+          };
+          li.append(chk, txt, del);
+          tl.appendChild(li);
+        });
+      }
+    }
+
+    /* ---- Render Archive ---- */
+    function renderArchive() {
+      const fRow = document.getElementById('archiveFilterRow');
+      fRow.innerHTML = '';
+      ['ALL', ...TAGS].forEach(tg => {
+        const b = document.createElement('button');
+        b.className = 'chip tag' + (state.archiveTag === tg ? ' selected' : '');
+        b.textContent = tg === 'ALL' ? '전체' : `#${tg}`;
+        b.onclick = () => {
+          state.archiveTag = tg;
+          renderArchive();
+        };
+        fRow.appendChild(b);
+      });
+
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const items = Object.entries(state.data.daily)
+        .filter(([, e]) => hasDailyContent(e))
+        .filter(([, e]) => {
+          if (state.archiveTag !== 'ALL' && !(e.tags || []).includes(state.archiveTag)) return false;
+          if (!q) return true;
+          const hay = [e.title, e.body, e.promptAnswer, e.gratitude, ...(e.tags || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => b[0].localeCompare(a[0]));
+
+      document.getElementById('archiveCount').textContent = `${items.length}개`;
+      const list = document.getElementById('archiveList');
+      list.innerHTML = '';
+
+      if (!items.length) {
+        list.innerHTML = '<div class="empty-state"><div class="big">🐰</div><div>조건에 맞는 기록이 아직 없어요.</div></div>';
+        return;
+      }
+
+      items.forEach(([key, e]) => {
+        const mo = e.mood ? getMoodObj(e.mood) : null;
+        const card = document.createElement('div');
+        card.className = 'entry-card';
+        const preview = e.body?.trim() || e.title?.trim() || e.promptAnswer?.trim() || e.gratitude?.trim() || '(기록 있음)';
+        card.innerHTML = `
+          <div class="entry-head">
+            <span class="entry-date">${key.replaceAll('-', '.')} ${mo ? mo.emoji : ''}</span>
+            <span class="card-sub">${e.title ? e.title : ''}</span>
+          </div>
+          <div class="entry-body">${escapeHtml(preview)}</div>
+          ${(e.tags && e.tags.length) ? `<div class="entry-tags">${e.tags.map(t => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+        `;
+        card.onclick = () => {
+          state.selectedDate = key;
+          const p = parseDateKey(key);
+          state.calYear = p.y;
+          state.calMonth = p.m;
+          switchTab('daily');
+        };
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    /* ---- Events ---- */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('goTodayBtn').addEventListener('click', () => {
+      const t = getTodayInfo();
+      state.selectedDate = toDateKey(t.y, t.m, t.d);
+      state.calYear = t.y;
+      state.calMonth = t.m;
+      switchTab('daily');
+    });
+
+    document.getElementById('calPrev').onclick = () => shiftMonth(-1);
+    document.getElementById('calNext').onclick = () => shiftMonth(1);
+    document.getElementById('calToday').onclick = () => {
+      const t = getTodayInfo();
+      state.calYear = t.y;
+      state.calMonth = t.m;
+      state.selectedDate = toDateKey(t.y, t.m, t.d);
+      renderCalendar();
+    };
+    document.getElementById('jumpMonthlyBtn').onclick = () => switchTab('monthly');
+
+    document.getElementById('monPrev').onclick = () => shiftMonth(-1);
+    document.getElementById('monNext').onclick = () => shiftMonth(1);
+
+    document.getElementById('monTheme').addEventListener('input', e => {
+      ensureMonthly(toMonthKey(state.calYear, state.calMonth)).theme = e.target.value;
+      scheduleSave('monSaveStatus');
+    });
+    document.getElementById('monBest').addEventListener('input', e => {
+      ensureMonthly(toMonthKey(state.calYear, state.calMonth)).best = e.target.value;
+      scheduleSave('monSaveStatus');
+    });
+    document.getElementById('monNextNote').addEventListener('input', e => {
+      ensureMonthly(toMonthKey(state.calYear, state.calMonth)).nextNote = e.target.value;
+      scheduleSave('monSaveStatus');
+    });
+
+    function addMonthlyGoal() {
+      const inp = document.getElementById('monGoalInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      ensureMonthly(toMonthKey(state.calYear, state.calMonth)).goals.push({ text: v, done: false });
+      inp.value = '';
+      saveData('monSaveStatus');
+      renderMonthly();
+    }
+    document.getElementById('monGoalAdd').onclick = addMonthlyGoal;
+    document.getElementById('monGoalInput').addEventListener('keydown', e => { if (e.key === 'Enter') addMonthlyGoal(); });
+
+    function addHabit() {
+      const inp = document.getElementById('habitInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      if (!state.data.habits.includes(v)) state.data.habits.push(v);
+      inp.value = '';
+      saveData('monSaveStatus');
+      renderMonthly();
+    }
+    document.getElementById('habitAddBtn').onclick = addHabit;
+    document.getElementById('habitInput').addEventListener('keydown', e => { if (e.key === 'Enter') addHabit(); });
+
+    document.getElementById('dayPrev').onclick = () => shiftDay(-1);
+    document.getElementById('dayNext').onclick = () => shiftDay(1);
+    document.getElementById('dayToday').onclick = () => {
+      const t = getTodayInfo();
+      state.selectedDate = toDateKey(t.y, t.m, t.d);
+      state.calYear = t.y;
+      state.calMonth = t.m;
+      renderDaily();
+    };
+
+    document.getElementById('dayTitleInput').addEventListener('input', e => {
+      ensureDaily(state.selectedDate).title = e.target.value;
+      scheduleSave('daySaveStatus');
+    });
+    document.getElementById('dayPromptAnswer').addEventListener('input', e => {
+      ensureDaily(state.selectedDate).promptAnswer = e.target.value;
+      scheduleSave('daySaveStatus');
+    });
+    document.getElementById('dayGratitude').addEventListener('input', e => {
+      ensureDaily(state.selectedDate).gratitude = e.target.value;
+      scheduleSave('daySaveStatus');
+    });
+    document.getElementById('dayBody').addEventListener('input', e => {
+      ensureDaily(state.selectedDate).body = e.target.value;
+      document.getElementById('charCount').textContent = `${e.target.value.length}자`;
+      scheduleSave('daySaveStatus');
+    });
+
+    function addDailyTodo() {
+      const inp = document.getElementById('dayTodoInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      const entry = ensureDaily(state.selectedDate);
+      if (!Array.isArray(entry.todos)) entry.todos = [];
+      entry.todos.push({ text: v, done: false });
+      inp.value = '';
+      saveData('daySaveStatus');
+      renderDaily();
+    }
+    document.getElementById('dayTodoAdd').onclick = addDailyTodo;
+    document.getElementById('dayTodoInput').addEventListener('keydown', e => { if (e.key === 'Enter') addDailyTodo(); });
+
+    document.getElementById('searchInput').addEventListener('input', renderArchive);
+
+    // Backup / Restore
+    document.getElementById('backupBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jueun-diary-2027-${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('백업 파일을 저장했어요!');
+    };
+
+    document.getElementById('restoreBtn').onclick = () => document.getElementById('restoreInput').click();
+    document.getElementById('restoreInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state.data = {
+            daily: parsed.daily || {},
+            monthly: parsed.monthly || {},
+            habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : ['물 5잔 마시기', '일기 한 줄 쓰기'],
+          };
+          saveData();
+          switchTab(state.tab);
+          showToast('백업 데이터를 복원했어요!');
+        } catch {
+          showToast('올바른 백업 파일이 아니에요.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Init Welcome banner
+    (function initWelcome() {
+      const t = getTodayInfo();
+      const dow = new Date(t.y, t.m - 1, t.d).getDay();
+      document.getElementById('welcomeDate').textContent = `${t.y}.${pad(t.m)}.${pad(t.d)} ${WEEKDAYS_KO[dow]}`;
+      document.getElementById('dailyPrompt').textContent = getPromptForDate(getTodayKey());
+      updateStats();
+      renderCalendar();
+    })();
+  </script>
+</body>
+</html>
